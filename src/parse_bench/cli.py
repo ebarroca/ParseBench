@@ -12,6 +12,7 @@ from parse_bench.analysis.cli import AnalysisCLI
 from parse_bench.data.cli import DataCLI
 from parse_bench.data.repetition import RepetitionCLI
 from parse_bench.evaluation.cli import EvaluationCLI
+from parse_bench.evaluation.judge import judge_subset
 from parse_bench.inference.cli import InferenceCLI
 from parse_bench.pipeline.cli import PipelineCLI
 
@@ -69,6 +70,8 @@ class BenchCLI:
         self.pipeline = PipelineCLI()
         self.data = DataCLI()
         self.repetition = RepetitionCLI()
+
+    judge = staticmethod(judge_subset)
 
     # ── Top-level convenience commands ──────────────────────────────
 

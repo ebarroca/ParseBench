@@ -2640,6 +2640,12 @@ google = [
 indra = [
     { name = "pillow" },
 ]
+judges = [
+    { name = "anthropic" },
+    { name = "google-genai" },
+    { name = "openai" },
+    { name = "pillow" },
+]
 landingai = [
     { name = "landingai-ade" },
 ]
@@ -2714,6 +2720,7 @@ requires-dist = [
     { name = "amazon-textract-textractor", marker = "extra == 'runners'", specifier = ">=1.7.0" },
     { name = "anls-star", specifier = ">=0.1.0" },
     { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.77.1" },
+    { name = "anthropic", marker = "extra == 'judges'", specifier = ">=0.77.1" },
     { name = "anthropic", marker = "extra == 'runners'", specifier = ">=0.77.1" },
     { name = "apted", specifier = ">=1.0.3" },
     { name = "autoevals", specifier = ">=0.0.20" },
@@ -2736,6 +2743,7 @@ requires-dist = [
     { name = "google-cloud-documentai", marker = "extra == 'google'", specifier = ">=2.20.0" },
     { name = "google-cloud-documentai", marker = "extra == 'runners'", specifier = ">=2.20.0" },
     { name = "google-genai", marker = "extra == 'google'", specifier = ">=1.0.0" },
+    { name = "google-genai", marker = "extra == 'judges'", specifier = ">=1.0.0" },
     { name = "google-genai", marker = "extra == 'runners'", specifier = ">=1.0.0" },
     { name = "httpx", marker = "extra == 'anyformat'", specifier = ">=0.28.0" },
     { name = "httpx", marker = "extra == 'docling'", specifier = ">=0.28.0" },
@@ -2758,6 +2766,7 @@ requires-dist = [
     { name = "numba", marker = "extra == 'dev'", specifier = ">=0.59.0" },
     { name = "numba", marker = "extra == 'fast'", specifier = ">=0.59.0" },
     { name = "numpy", specifier = ">=1.24.0" },
+    { name = "openai", marker = "extra == 'judges'", specifier = ">=1.0.0" },
     { name = "openai", marker = "extra == 'ocria'", specifier = ">=1.0.0" },
     { name = "openai", marker = "extra == 'openai'", specifier = ">=1.0.0" },
     { name = "openai", marker = "extra == 'runners'", specifier = ">=1.0.0" },
@@ -2770,6 +2779,7 @@ requires-dist = [
     { name = "pillow", marker = "extra == 'anthropic'", specifier = ">=10.0.0" },
     { name = "pillow", marker = "extra == 'google'", specifier = ">=10.0.0" },
     { name = "pillow", marker = "extra == 'indra'", specifier = ">=10.0.0" },
+    { name = "pillow", marker = "extra == 'judges'", specifier = ">=10.0.0" },
     { name = "pillow", marker = "extra == 'local'", specifier = ">=10.0.0" },
     { name = "pillow", marker = "extra == 'ocria'", specifier = ">=10.0.0" },
     { name = "pillow", marker = "extra == 'openai'", specifier = ">=10.0.0" },
@@ -2804,7 +2814,7 @@ requires-dist = [
     { name = "unstructured-client", marker = "extra == 'unstructured'", specifier = ">=0.26.0" },
     { name = "warp-ingest", extras = ["ocr"], marker = "extra == 'runners'", specifier = ">=2.0.1" },
 ]
-provides-extras = ["anthropic", "anyformat", "aws", "azure", "chunkr", "datalab", "dev", "docling", "extend", "fast", "google", "indra", "landingai", "liteparse", "llamaparse", "local", "ocria", "openai", "pymupdf4llm", "reducto", "runners", "unstructured", "upstage"]
+provides-extras = ["anthropic", "anyformat", "aws", "azure", "chunkr", "datalab", "dev", "docling", "extend", "fast", "google", "indra", "judges", "landingai", "liteparse", "llamaparse", "local", "ocria", "openai", "pymupdf4llm", "reducto", "runners", "unstructured", "upstage"]
 
 [[package]]
 name = "partial-json-parser"

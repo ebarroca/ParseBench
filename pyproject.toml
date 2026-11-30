@@ -50,6 +50,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+judges = ["anthropic>=0.77.1", "openai>=1.0.0", "google-genai>=1.0.0", "pillow>=10.0.0"]
 upstage = ["httpx>=0.28.0", "pillow>=10.0.0"]
 runners = [
     "anthropic>=0.77.1",

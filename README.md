@@ -54,6 +54,53 @@ The overall score is the unweighted mean of the six dimensions. Within a dimensi
 
 To score outputs from your own parser, write them in the ParseBench results layout and run `parse-bench evaluation run <dir> --next=SUBSET=RESULTS_DIR::TEST_CASES_DIR,... --next_only` (`--next_only` skips the ParseBench v1 metrics, which the ParseBench 2 score does not use). ParseBench 2 scores are not comparable with ParseBench v1 scores.
 
+### Regrade published parses with an image panel
+
+`parse-bench judge` compares the normalized Markdown from two published pipelines against the original page image.
+Opus 5.5 and GPT-6.2 Sol judge each pair independently in both presentation orders. Gemini 4 Neon adjudicates
+disagreements, also in both orders. Every call receives the same page pixels and two anonymous candidate strings.
+Pipeline names, filenames, reference annotations, leaderboard scores and other judges' votes stay local.
+Stylistic clues within the transcription may still identify a parser.
+
+The rubric values faithful wording, numbers and relationships across equivalent representations, including chart
+series, form fields and flowchart branches. This grades the Markdown view of each page. The published leaderboard
+also uses specialized inputs such as grounding boxes.
+
+This example compares the published LlamaParse Agentic and Reducto outputs on headings. The dataset and result
+revisions come from [the leaderboard map](leaderboard/results-v2.yaml). Both are public.
+
+```sh
+uv sync --extra judges
+uv run --extra judges hf download llamaindex/ParseBench-2 --repo-type dataset \
+  --revision 2e95407575ba1ad6aa90842258482a561fae1b33 --include 'headings/*' --include headings.jsonl \
+  --local-dir data_parsebench-2
+uv run --extra judges hf download llamaindex/ParseBench-2-results --repo-type dataset \
+  --revision 23bfeda85210ab620b6302562aaa83c4927bff9e \
+  results/llamaparse_agentic/headings.jsonl results/reducto_agentic/headings.jsonl --local-dir output/published
+
+uv run --extra judges parse-bench judge data_parsebench-2/headings.jsonl \
+  output/published/results/llamaparse_agentic/headings.jsonl output/published/results/reducto_agentic/headings.jsonl \
+  --limit=3 --report=output/headings-panel.sqlite --dry_run
+```
+
+The dry run pairs records by case ID and renders the selected pages without API calls. For a live run, set
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `GOOGLE_GEMINI_API_KEY`, then remove `--dry_run`. Each paired page
+uses four primary calls and up to two tiebreak calls, plus any provider retries. Each candidate gets a 0–100 score
+and the judge supplies page evidence. Equal scores express a tie. The runner reverses each presentation swap before
+comparing the signed first-minus-second score margins. Concordant winners (including ties) stand if the largest
+and smallest margin differ by at most `--max_distance` (default 10 points, configurable and uncalibrated).
+An unreadable comparison, order-dependent vote, opposing preference or larger spread sends the case to Neon.
+If Neon's two votes also fail those checks, the case is recorded as `unresolved`.
+
+The SQLite report records the input file hashes, models, rubric, page image hash, order, ballots and final decision.
+`first` and `second` in the report refer to the CLI arguments. Counts include missing candidate records separately;
+an explicitly empty Markdown string is a submitted candidate. Run the same command again to reuse completed ballots
+after an interruption, or raise the limit to extend the run. Use a new report when changing inputs or settings.
+
+```sh
+sqlite3 output/headings-panel.sqlite 'SELECT stage, outcome, count(*) FROM decisions GROUP BY stage, outcome'
+```
+
 ### Leaderboard
 
 <!-- LEADERBOARD-V2:START -->
@@ -323,7 +370,8 @@ ANTHROPIC_API_KEY=...
 GOOGLE_API_KEY=...
 ```
 
-By default ParseBench does **not** use LLM-as-a-judge — all evaluation is deterministic and rule-based, and API keys are only used to call the parsing tool being evaluated. (An opt-in chart normalization mode exists but is off by default — see [`LLAMACLOUD_BENCH_LLM_NORMALIZATION`](#environment-variables).)
+The default leaderboard evaluation uses deterministic rules. The optional `judge` command calls the image panel.
+Chart normalization can also use an LLM through [`LLAMACLOUD_BENCH_LLM_NORMALIZATION`](#environment-variables).
 
 ### Environment Variables
 
